@@ -1,0 +1,50 @@
+client_id: example_client
+client_name: Example Company
+data_sources:
+- id: products_db
+  type: sql
+  enabled: true
+  config:
+    dialect: postgresql
+    host: db.example.com
+    port: 5432
+    database: inventory
+    username: rag_user
+    password: your_password
+    tables:
+    - products
+    - orders
+    vectorize_strategy: pre-vectorize
+    sync_schedule: daily
+- id: product_manuals
+  type: file
+  enabled: true
+  config:
+    path: /data/manuals/
+    file_types:
+    - pdf
+    - docx
+    recursive: true
+    vectorize_strategy: pre-vectorize
+    sync_schedule: weekly
+- id: weather_api
+  type: api
+  enabled: true
+  config:
+    base_url: https://api.weather.com/v1
+    auth_type: api_key
+    api_key: your_api_key
+    endpoints:
+    - path: /current
+      method: GET
+    vectorize_strategy: on-demand
+vectorization:
+  embedding_model: all-MiniLM-L6-v2
+  chunk_size: 512
+  chunk_overlap: 50
+  batch_size: 100
+sync:
+  enabled: true
+  schedules:
+    daily: 0 2 * * *
+    weekly: 0 2 * * 0

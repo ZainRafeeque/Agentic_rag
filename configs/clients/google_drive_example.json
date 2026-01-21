@@ -1,0 +1,61 @@
+{
+  "client_id": "glass_company",
+  "client_name": "Iranian Glass Company",
+  "data_sources": [
+    {
+      "id": "google_drive_documents",
+      "type": "google_drive",
+      "enabled": true,
+      "config": {
+        "folder_id": "YOUR_GOOGLE_DRIVE_FOLDER_ID_HERE",
+        "credentials_file": "credentials.json",
+        "token_file": "token.json",
+        "download_path": "./data/gdrive_downloads",
+        "file_types": [
+          "pdf",
+          "docx",
+          "txt",
+          "doc",
+          "rtf"
+        ],
+        "recursive": true,
+        "vectorize_strategy": "pre-vectorize",
+        "sync_schedule": "daily"
+      }
+    },
+    {
+      "id": "products_database",
+      "type": "sql",
+      "enabled": true,
+      "config": {
+        "dialect": "postgresql",
+        "host": "localhost",
+        "port": 5432,
+        "database": "glass_company",
+        "username": "rag_user",
+        "password": "${DB_PASSWORD}",
+        "tables": [
+          "products",
+          "categories",
+          "specifications"
+        ],
+        "vectorize_strategy": "pre-vectorize",
+        "sync_schedule": "daily"
+      }
+    }
+  ],
+  "vectorization": {
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_size": 512,
+    "chunk_overlap": 50,
+    "batch_size": 100
+  },
+  "sync": {
+    "enabled": true,
+    "schedules": {
+      "hourly": "0 * * * *",
+      "daily": "0 2 * * *",
+      "weekly": "0 2 * * 0"
+    }
+  }
+}
