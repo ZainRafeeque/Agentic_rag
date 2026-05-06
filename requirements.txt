@@ -4,3 +4,16 @@ ollama
 fastapi
 uvicorn
 python-dotenv
+
+# Connectors (LocalFileConnector parsers)
+pypdf
+python-docx
+
+# Connectors (databases)
+psycopg2-binary
+pymysql
+
+# Connectors (REST + Google Drive)
+requests
+google-api-python-client
+google-auth
